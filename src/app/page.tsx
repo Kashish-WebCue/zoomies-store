@@ -6,7 +6,7 @@ import {
   ArrowRight, Star, ArrowLeft,
   Flask, ShieldCheck, Certificate, TestTube, Dog,
   Heart, Check, Sparkle, Lightning, Leaf, Drop,
-  Eyedropper, Target, FirstAid
+  Eyedropper, Target
 } from "@phosphor-icons/react";
 import MarqueeBanner from "@/components/sections/MarqueeBanner";
 import Navbar from "@/components/Navbar";
