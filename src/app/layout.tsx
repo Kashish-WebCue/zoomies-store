@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   title: "Zoomies — Dog Longevity Drops | Give Your Dog More Happy Years",
   description:
     "Vet-approved NMN-based longevity drops that boost joint health, energy, and coat shine. Backed by science. Loved by dogs.",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({

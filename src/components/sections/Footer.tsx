@@ -9,7 +9,7 @@ export default function Footer() {
       <Container>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="col-span-2 md:col-span-1">
-            <span className="font-heading font-bold text-lg tracking-tight text-forest">ZOOMIES</span>
+            <img src="/logo-zoomies-horizontal.webp" alt="Zoomies" className="h-8 object-contain" />
             <p className="text-muted-gray text-xs mt-3 leading-relaxed max-w-[200px]">
               Science-backed pet wellness drops. Targeted formulas for every concern.
             </p>

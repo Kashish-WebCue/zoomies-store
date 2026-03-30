@@ -41,9 +41,11 @@ export default function Navbar() {
 
           {/* Center logo */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
-            <span className="font-heading font-bold text-xl tracking-tight text-forest">
-              ZOOMIES
-            </span>
+            <img
+              src="/logo-zoomies-horizontal.webp"
+              alt="Zoomies"
+              className="h-8 sm:h-9 object-contain"
+            />
           </Link>
 
           {/* Right: Cart */}
