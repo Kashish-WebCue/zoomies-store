@@ -3,25 +3,103 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FFFBF0;
+  --foreground: #1A1A1A;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ─── Design System: Refined Brutalism ──────────────────── */
+/* Sharp corners, subtle borders, minimal shadows. */
+/* Brutalist accents on CTAs and key elements only. */
+
+@layer components {
+  /* Primary interactive elements — light brutalist accent */
+  .neo-brutal {
+    @apply border border-black/10;
+  }
+
+  /* Strong variant — for CTAs and key cards only */
+  .neo-brutal-strong {
+    @apply border-2 border-black shadow-[3px_3px_0px_#000000];
+  }
+
+  .neo-brutal-hover {
+    @apply transition-all duration-200 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none;
+  }
+
+  .neo-brutal-active {
+    @apply active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* ─── Marquee ───────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── Spinning sticker ──────────────────────────────────── */
+.spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Smooth scroll ─────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+.marquee-container {
+  overflow: hidden;
+}
+
+/* ─── Horizontal product scroll ─────────────────────────── */
+.product-scroll {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.product-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.product-scroll > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* ─── Selection color ───────────────────────────────────── */
+::selection {
+  background: #C8943E;
+  color: #fff;
 }
