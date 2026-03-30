@@ -44,6 +44,7 @@ export interface Product {
   heroImage: string; // lifestyle photo for hero/product page
   lifestyleImages: string[]; // additional lifestyle photos
   bottleImage: string; // AI-generated product bottle image
+  cardImage: string; // infographic card for homepage carousel
   galleryImages: string[]; // product page gallery images
 }
 
@@ -158,8 +159,9 @@ export const products: Product[] = [
     },
     heroImage: "/images/hero-dog.jpg",
     lifestyleImages: ["/images/senior-dog.jpg", "/images/happy-dog-face.jpg", "/images/dog-owner.jpg"],
-    bottleImage: "/images/bottle-longevity.png",
-    galleryImages: ["/images/bottle-longevity.png", "/images/longevity-benefits.png", "/images/longevity-ingredients.png", "/images/dog-with-product.png", "/images/vet-recommended.png", "/images/how-to-use.png"],
+    bottleImage: "/images/bottle-longevity.webp",
+    cardImage: "/images/card-longevity.webp",
+    galleryImages: ["/images/bottle-longevity.webp", "/images/longevity-benefits.webp", "/images/longevity-ingredients.webp", "/images/dog-with-product.webp", "/images/vet-recommended.webp", "/images/how-to-use.webp"],
   },
   {
     slug: "joint-pain-drops",
@@ -229,8 +231,9 @@ export const products: Product[] = [
     },
     heroImage: "/images/active-dog.jpg",
     lifestyleImages: ["/images/dog-nature.jpg", "/images/playful-puppy.jpg", "/images/healthy-dog.jpg"],
-    bottleImage: "/images/bottle-joint.png",
-    galleryImages: ["/images/bottle-joint.png", "/images/longevity-benefits.png", "/images/dog-with-product.png", "/images/vet-recommended.png", "/images/how-to-use.png", "/images/trust-badges.png"],
+    bottleImage: "/images/bottle-joint.webp",
+    cardImage: "/images/card-joint.webp",
+    galleryImages: ["/images/bottle-joint.webp", "/images/longevity-benefits.webp", "/images/dog-with-product.webp", "/images/vet-recommended.webp", "/images/how-to-use.webp", "/images/trust-badges.webp"],
   },
   {
     slug: "calming-drops",
@@ -300,8 +303,9 @@ export const products: Product[] = [
     },
     heroImage: "/images/calm-dog.jpg",
     lifestyleImages: ["/images/dog-portrait.jpg", "/images/dog-owner.jpg", "/images/hero-dog.jpg"],
-    bottleImage: "/images/bottle-calming.png",
-    galleryImages: ["/images/bottle-calming.png", "/images/longevity-benefits.png", "/images/dog-with-product.png", "/images/vet-recommended.png", "/images/how-to-use.png", "/images/trust-badges.png"],
+    bottleImage: "/images/bottle-calming.webp",
+    cardImage: "/images/card-calming.webp",
+    galleryImages: ["/images/bottle-calming.webp", "/images/longevity-benefits.webp", "/images/dog-with-product.webp", "/images/vet-recommended.webp", "/images/how-to-use.webp", "/images/trust-badges.webp"],
   },
   {
     slug: "skin-allergy-drops",
@@ -371,8 +375,9 @@ export const products: Product[] = [
     },
     heroImage: "/images/shiny-coat-dog.jpg",
     lifestyleImages: ["/images/happy-dog-face.jpg", "/images/dog-nature.jpg", "/images/playful-puppy.jpg"],
-    bottleImage: "/images/bottle-skin.png",
-    galleryImages: ["/images/bottle-skin.png", "/images/longevity-benefits.png", "/images/dog-with-product.png", "/images/longevity-ingredients.png", "/images/vet-recommended.png", "/images/how-to-use.png"],
+    bottleImage: "/images/bottle-skin.webp",
+    cardImage: "/images/card-skin.webp",
+    galleryImages: ["/images/bottle-skin.webp", "/images/longevity-benefits.webp", "/images/dog-with-product.webp", "/images/longevity-ingredients.webp", "/images/vet-recommended.webp", "/images/how-to-use.webp"],
   },
   {
     slug: "digestive-drops",
@@ -442,8 +447,9 @@ export const products: Product[] = [
     },
     heroImage: "/images/dog-eating.jpg",
     lifestyleImages: ["/images/healthy-dog.jpg", "/images/dog-portrait.jpg", "/images/senior-dog.jpg"],
-    bottleImage: "/images/bottle-digestive.png",
-    galleryImages: ["/images/bottle-digestive.png", "/images/longevity-benefits.png", "/images/dog-with-product.png", "/images/vet-recommended.png", "/images/trust-badges.png", "/images/how-to-use.png"],
+    bottleImage: "/images/bottle-digestive.webp",
+    cardImage: "/images/card-digestive.webp",
+    galleryImages: ["/images/bottle-digestive.webp", "/images/longevity-benefits.webp", "/images/dog-with-product.webp", "/images/vet-recommended.webp", "/images/trust-badges.webp", "/images/how-to-use.webp"],
   },
   {
     slug: "cat-urinary-drops",
@@ -512,8 +518,9 @@ export const products: Product[] = [
     },
     heroImage: "/images/cat-portrait.jpg",
     lifestyleImages: ["/images/cat-relaxed.jpg", "/images/supplement.jpg", "/images/cat-portrait.jpg"],
-    bottleImage: "/images/bottle-cat-urinary.png",
-    galleryImages: ["/images/bottle-cat-urinary.png", "/images/longevity-benefits.png", "/images/dog-with-product.png", "/images/vet-recommended.png", "/images/longevity-ingredients.png", "/images/trust-badges.png"],
+    bottleImage: "/images/bottle-cat-urinary.webp",
+    cardImage: "/images/card-cat-urinary.webp",
+    galleryImages: ["/images/bottle-cat-urinary.webp", "/images/longevity-benefits.webp", "/images/dog-with-product.webp", "/images/vet-recommended.webp", "/images/longevity-ingredients.webp", "/images/trust-badges.webp"],
   },
 ];
 

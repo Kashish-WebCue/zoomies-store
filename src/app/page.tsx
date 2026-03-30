@@ -76,7 +76,7 @@ function HeroSection() {
             {/* Hero banner — product lineup photo */}
             <div className="relative h-[50vh] lg:h-full overflow-hidden">
               <img
-                src="/images/hero-banner.png"
+                src="/images/hero-banner.webp"
                 alt="Zoomies product lineup with happy dog"
                 className="w-full h-full object-cover"
               />
@@ -92,7 +92,7 @@ function HeroSection() {
                 className="absolute bottom-6 left-6 right-6 sm:right-auto sm:w-64 bg-white/95 backdrop-blur-sm p-4 border border-black/5"
               >
                 <div className="flex items-center gap-3">
-                  <img src="/images/bottle-longevity.png" alt="Longevity Drops" className="h-14 object-contain shrink-0" />
+                  <img src="/images/bottle-longevity.webp" alt="Longevity Drops" className="h-14 object-contain shrink-0" />
                   <div>
                     <p className="font-heading font-bold text-xs">Best Seller</p>
                     <p className="text-[10px] text-muted-gray">Longevity Drops</p>
@@ -110,71 +110,51 @@ function HeroSection() {
 
 /* ── Scrolling product strip with photos ─────────────── */
 function ProductScroll() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (dir: "left" | "right") => {
-    if (scrollRef.current) {
-      const amount = dir === "left" ? -400 : 400;
-      scrollRef.current.scrollBy({ left: amount, behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="py-20 bg-white border-y border-black/5">
+    <section className="py-20 bg-white border-y border-black/5 overflow-hidden">
       <Container>
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight">
-              Shop by concern
-            </h2>
-            <p className="text-muted-gray text-sm mt-1">Targeted drops for what matters most.</p>
-          </div>
-          <div className="hidden sm:flex gap-2">
-            <button
-              onClick={() => scroll("left")}
-              className="w-10 h-10 border border-black/10 flex items-center justify-center cursor-pointer hover:bg-forest hover:text-white transition-colors"
-            >
-              <ArrowLeft size={16} weight="bold" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="w-10 h-10 border border-black/10 flex items-center justify-center cursor-pointer hover:bg-forest hover:text-white transition-colors"
-            >
-              <ArrowRight size={16} weight="bold" />
-            </button>
-          </div>
+        <div className="text-center mb-12">
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight">
+            Shop by concern
+          </h2>
+          <p className="text-muted-gray text-sm mt-2">Targeted drops for what matters most.</p>
         </div>
       </Container>
 
-      <div ref={scrollRef} className="product-scroll pl-4 sm:pl-[max(1rem,calc((100vw-80rem)/2+1rem))]">
-        {products.map((product) => (
-          <Link key={product.slug} href={`/products/${product.slug}`} className="block group">
-            <div className="w-[280px] sm:w-[320px] mr-[2px]">
-              {/* Bottle image */}
-              <div className="bg-cream-dark aspect-[3/4] flex items-center justify-center relative overflow-hidden p-6">
-                <img
-                  src={product.bottleImage}
-                  alt={product.name}
-                  className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-xl"
-                />
-                <span className="absolute top-3 left-3 bg-forest text-white text-[10px] font-heading font-bold uppercase tracking-widest px-2 py-0.5">
-                  {product.category}
-                </span>
+      {/* Slow auto-scrolling marquee — Goli style */}
+      <div className="marquee-container">
+        <div className="product-marquee-track">
+          {/* Duplicate the products for seamless infinite scroll */}
+          {[...products, ...products].map((product, i) => (
+            <Link
+              key={`${product.slug}-${i}`}
+              href={`/products/${product.slug}`}
+              className="block flex-shrink-0 group"
+            >
+              <div className="w-[320px] sm:w-[380px] md:w-[420px] mx-3 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500">
+                <div className="aspect-[3/4] relative overflow-hidden">
+                  <img
+                    src={product.cardImage}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                  />
+                </div>
               </div>
-              {/* Info */}
-              <div className="py-3 pr-4">
-                <h3 className="font-heading font-bold text-sm group-hover:underline underline-offset-4">
-                  {product.name}
-                </h3>
-                <p className="text-muted-gray text-xs mt-0.5">{product.tagline}</p>
-                <p className="font-heading font-bold text-sm mt-1 text-forest">
-                  From ${product.bundles[0].subscribePrice.toFixed(2)}
-                </p>
-              </div>
-            </div>
-          </Link>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Dot indicators */}
+      <div className="flex items-center justify-center gap-2 mt-10">
+        <ArrowLeft size={14} weight="bold" className="text-muted-gray" />
+        {products.map((_, i) => (
+          <div
+            key={i}
+            className={`w-2.5 h-2.5 rounded-full ${i === 0 ? "bg-forest" : "bg-black/15"}`}
+          />
         ))}
-        <div className="w-8 shrink-0" />
+        <ArrowRight size={14} weight="bold" className="text-muted-gray" />
       </div>
     </section>
   );

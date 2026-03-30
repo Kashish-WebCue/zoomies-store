@@ -205,7 +205,7 @@ function VetEndorsement({ product }: { product: Product }) {
         {/* Vet photo */}
         <div className="h-[300px] lg:h-auto relative overflow-hidden">
           <img
-            src="/images/vet-recommended.png"
+            src="/images/vet-recommended.webp"
             alt="Veterinarian with dog"
             className="w-full h-full object-cover"
           />

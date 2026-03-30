@@ -98,6 +98,22 @@ html {
   flex-shrink: 0;
 }
 
+/* ─── Slow product marquee (Goli-style) ─────────────────── */
+.product-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: product-marquee 40s linear infinite;
+}
+
+.product-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes product-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
 /* ─── Selection color ───────────────────────────────────── */
 ::selection {
   background: #C8943E;
