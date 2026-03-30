@@ -26,8 +26,8 @@ function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[90vh] items-center gap-8">
           {/* Left content */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 30 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6 }}
             className="lg:pr-12 py-16 lg:py-0 relative z-10"
           >
@@ -67,8 +67,8 @@ function HeroSection() {
 
           {/* Right — Lifestyle Photo Collage */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{}}
+            animate={{}}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative lg:h-[90vh]"
           >
@@ -85,8 +85,8 @@ function HeroSection() {
 
               {/* Floating product card */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ y: 20 }}
+                animate={{ y: 0 }}
                 transition={{ delay: 0.8, duration: 0.5 }}
                 className="absolute bottom-6 left-6 right-6 sm:right-auto sm:w-64 bg-white/95 backdrop-blur-sm p-4 border border-black/5"
               >
@@ -110,9 +110,9 @@ function HeroSection() {
 /* ── Scrolling product strip with photos ─────────────── */
 function ProductScroll() {
   return (
-    <section className="py-20 bg-white border-y border-black/5 overflow-hidden">
+    <section className="pt-12 pb-16 bg-white border-y border-black/5 overflow-hidden">
       <Container>
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight">
             Shop by concern
           </h2>
@@ -120,10 +120,9 @@ function ProductScroll() {
         </div>
       </Container>
 
-      {/* Slow auto-scrolling marquee — Goli style */}
+      {/* Slow auto-scrolling marquee */}
       <div className="marquee-container">
         <div className="product-marquee-track">
-          {/* Duplicate the products for seamless infinite scroll */}
           {[...products, ...products].map((product, i) => (
             <Link
               key={`${product.slug}-${i}`}
@@ -175,54 +174,55 @@ function BenefitMarquee() {
   );
 }
 
-/* ── Lifestyle Photo + Stats Banner ──────────────────── */
+/* ── Stats Banner ──────────────────────────────────── */
 function PhotoStatsBanner() {
+  const stats = [
+    { big: "10,000+", label: "Happy tails & counting", icon: "🐕" },
+    { big: "93%", label: "See visible results", icon: "📈" },
+    { big: "4.9★", label: "Rated by real humans", icon: "⭐" },
+    { big: "100%", label: "Money-back. Zero drama.", icon: "🛡️" },
+  ];
+
   return (
-    <section className="relative bg-forest overflow-hidden">
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Photo side */}
-        <div className="relative h-[40vh] lg:h-[50vh]">
-          <img
-            src="/images/healthy-dog.jpg"
-            alt="Two happy dogs running"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-forest hidden lg:block" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-forest lg:hidden" />
-        </div>
-
-        {/* Stats side */}
-        <div className="relative z-10 flex items-center py-16 lg:py-0">
-          <div className="px-8 lg:px-16 w-full">
-            <span className="inline-block text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-amber mb-4">
-              By the Numbers
+    <section className="relative overflow-hidden">
+      {/* Hero photo */}
+      <div className="relative">
+        <img
+          src="/images/stats-banner-dogs.webp"
+          alt="Healthy happy dogs running through meadow"
+          className="w-full h-[35vh] sm:h-[45vh] object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-forest/40 to-forest" />
+        <div className="absolute inset-0 flex items-end justify-center pb-10 sm:pb-14">
+          <motion.div initial={{ y: 20 }} animate={{ y: 0 }} className="text-center px-4">
+            <span className="inline-block text-[10px] font-heading font-bold uppercase tracking-[0.3em] text-amber mb-3 bg-black/20 px-3 py-1 backdrop-blur-sm">
+              Don&apos;t take our word for it
             </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white mb-10 leading-tight">
-              Results you can measure.
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-tight">
+              The numbers don&apos;t lie.
               <br />
-              <span className="italic text-white/40">Not just marketing.</span>
+              <span className="italic text-white/60">Neither do tail wags.</span>
             </h2>
+          </motion.div>
+        </div>
+      </div>
 
-            <div className="grid grid-cols-2 gap-6">
-              {[
-                { big: "10,000+", label: "Happy Pets" },
-                { big: "93%", label: "See Results" },
-                { big: "4.9\u2605", label: "Avg Rating" },
-                { big: "100%", label: "Money Back" },
-              ].map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <div className="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-white">{item.big}</div>
-                  <p className="text-white/40 text-xs uppercase tracking-[0.15em] mt-1">{item.label}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+      {/* Stats strip */}
+      <div className="bg-forest">
+        <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-[1px]">
+          {stats.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ y: 10 }}
+              animate={{ y: 0 }}
+              transition={{ delay: i * 0.08 }}
+              className="bg-forest-dark/30 p-6 sm:p-8 text-center hover:bg-forest-dark/60 transition-colors cursor-default"
+            >
+              <span className="text-2xl mb-2 block">{item.icon}</span>
+              <div className="font-heading font-bold text-2xl sm:text-3xl tracking-tight text-white">{item.big}</div>
+              <p className="text-white/50 text-[11px] uppercase tracking-[0.15em] mt-1 font-heading font-bold">{item.label}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
@@ -232,66 +232,64 @@ function PhotoStatsBanner() {
 /* ── Backed by Science with Photo ────────────────────── */
 function BackedByScience() {
   const studies = [
-    { icon: <Flask size={28} weight="bold" />, stat: "300+", label: "Published NMN studies on mammalian aging" },
-    { icon: <TestTube size={28} weight="bold" />, stat: "51%", label: "NAD+ increase observed in clinical trials within 30 days" },
-    { icon: <Dog size={28} weight="bold" />, stat: "2.4 yrs", label: "Average lifespan extension in canine longevity studies" },
-    { icon: <Heart size={28} weight="bold" />, stat: "89%", label: "Reduction in age-related cardiac biomarkers" },
+    { icon: <Flask size={28} weight="bold" />, stat: "300+", label: "Published NMN studies (and counting)", tagline: "Peer-reviewed" },
+    { icon: <TestTube size={28} weight="bold" />, stat: "51%", label: "NAD+ boost in just 30 days", tagline: "Clinical data" },
+    { icon: <Dog size={28} weight="bold" />, stat: "2.4 yrs", label: "More belly rubs on average", tagline: "Canine studies" },
+    { icon: <Heart size={28} weight="bold" />, stat: "89%", label: "Better hearts, fewer vet bills", tagline: "Cardiac markers" },
   ];
 
   return (
     <section className="bg-cream-dark py-20">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch">
-          {/* Photo side with overlay */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="relative h-[40vh] lg:h-auto min-h-[400px] overflow-hidden"
-          >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch overflow-hidden">
+          {/* Photo side */}
+          <div className="relative h-[45vh] lg:h-auto min-h-[420px] overflow-hidden">
             <img
-              src="/images/supplement.jpg"
-              alt="Supplement science"
+              src="/images/science-supplements.webp"
+              alt="Premium supplement ingredients"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-forest/80" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-white p-8">
-              <Flask size={48} weight="bold" className="text-amber mb-4" />
-              <span className="inline-block text-[10px] font-heading font-bold uppercase tracking-[0.2em] text-amber mb-3">
-                Research-Backed
+            <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/50 to-forest/20" />
+            <div className="absolute inset-0 flex flex-col items-center justify-end text-white p-8 pb-10">
+              <span className="inline-block text-[10px] font-heading font-bold uppercase tracking-[0.3em] text-amber mb-3 bg-black/20 px-3 py-1 backdrop-blur-sm">
+                Lab Tested. Dog Approved.
               </span>
               <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight text-center leading-tight">
-                Not marketing claims.
+                We read the papers.
                 <br />
-                <span className="italic text-white/50">Peer-reviewed science.</span>
+                <span className="italic text-white/60">So you don&apos;t have to.</span>
               </h2>
-              <p className="text-white/50 text-xs mt-4 max-w-sm text-center leading-relaxed">
-                Every ingredient backed by published research. NMN is the most studied longevity molecule of the decade.
+              <p className="text-white/60 text-xs mt-4 max-w-sm text-center leading-relaxed">
+                Every ingredient backed by real research. Not influencer hype. Not wellness woo. Actual science.
               </p>
-              <div className="flex flex-wrap justify-center gap-3 text-[9px] font-heading font-bold uppercase tracking-widest text-white/30 mt-6">
+              <div className="flex flex-wrap justify-center gap-3 text-[9px] font-heading font-bold uppercase tracking-widest text-white/40 mt-5">
                 <span>Harvard Medical School</span>
-                <span>&middot;</span>
+                <span>·</span>
                 <span>Nature Aging</span>
-                <span>&middot;</span>
+                <span>·</span>
                 <span>Cell Metabolism</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Stats grid */}
           <div className="grid grid-cols-2 gap-[2px]">
             {studies.map((s, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ y: 15 }}
+                animate={{ y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-forest p-6 sm:p-8 text-white"
+                className="bg-forest p-6 sm:p-8 text-white flex flex-col justify-between"
               >
-                <div className="text-amber mb-3">{s.icon}</div>
-                <div className="font-heading font-bold text-2xl sm:text-3xl tracking-tight mb-1">{s.stat}</div>
-                <p className="text-white/60 text-xs leading-relaxed">{s.label}</p>
+                <div>
+                  <span className="text-[9px] font-heading font-bold uppercase tracking-[0.2em] text-amber/70">{s.tagline}</span>
+                  <div className="text-amber mt-2 mb-3">{s.icon}</div>
+                </div>
+                <div>
+                  <div className="font-heading font-bold text-2xl sm:text-3xl tracking-tight mb-1">{s.stat}</div>
+                  <p className="text-white/60 text-xs leading-relaxed">{s.label}</p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -328,9 +326,9 @@ function ResultsTimeline() {
           {milestones.map((m, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
+
               transition={{ delay: i * 0.12 }}
               className="bg-white p-6 relative"
             >
@@ -378,9 +376,9 @@ function TrustBadges() {
           {badges.map((b, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ y: 10 }}
+              animate={{ y: 0 }}
+
               transition={{ delay: i * 0.06 }}
               className="bg-cream p-5 text-center"
             >
@@ -463,71 +461,74 @@ function ComparisonSection() {
 /* ── Photo-Driven "Why Zoomies" Section ──────────────── */
 function WhyZoomies() {
   const reasons = [
-    { icon: <Drop size={24} weight="bold" />, title: "Drops, Not Pills", desc: "Faster absorption. Easier to give. Just mix into food." },
-    { icon: <Eyedropper size={24} weight="bold" />, title: "Science First", desc: "Every ingredient is research-backed. We publish our sources." },
-    { icon: <FirstAid size={24} weight="bold" />, title: "Vet Approved", desc: "Formulated with vets. Third-party tested. GMP-certified." },
-    { icon: <Target size={24} weight="bold" />, title: "Targeted", desc: "Not a one-size-fits-all multivitamin. Precision formulas." },
+    { num: "01", icon: <Drop size={24} weight="fill" />, title: "Drops, Not Pills", desc: "Faster absorption. Easier to give. Just mix into food." },
+    { num: "02", icon: <Flask size={24} weight="fill" />, title: "Science First", desc: "Every ingredient is research-backed. We publish our sources." },
+    { num: "03", icon: <ShieldCheck size={24} weight="fill" />, title: "Vet Approved", desc: "Formulated with vets. Third-party tested. GMP-certified." },
+    { num: "04", icon: <Target size={24} weight="fill" />, title: "Targeted Formulas", desc: "Not a one-size-fits-all. Precision drops for specific needs." },
   ];
 
   return (
-    <section className="bg-white py-0">
+    <section className="bg-white py-0 relative overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Photo side */}
-        <div className="relative h-[50vh] lg:h-auto min-h-[500px] overflow-hidden">
+        <div className="relative h-[55vh] lg:h-auto min-h-[550px] overflow-hidden">
           <img
             src="/images/dog-owner.jpg"
             alt="Happy pet owner with dog"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           <div className="absolute bottom-8 left-8 right-8">
-            <div className="bg-white/95 backdrop-blur-sm p-5 max-w-xs">
+            <motion.div initial={{ y: 15 }} animate={{ y: 0 }} className="bg-white p-5 max-w-xs border-l-4 border-amber">
               <div className="flex gap-0.5 mb-2">
                 {[...Array(5)].map((_, j) => (
-                  <Star key={j} size={12} weight="fill" className="text-amber" />
+                  <Star key={j} size={14} weight="fill" className="text-amber" />
                 ))}
               </div>
-              <p className="text-xs leading-relaxed text-soft-black mb-2">
+              <p className="text-sm leading-relaxed text-soft-black mb-2 font-bold">
                 &ldquo;Our vet asked what we changed &mdash; Luna looks 3 years younger.&rdquo;
               </p>
-              <p className="text-[10px] font-heading font-bold text-muted-gray">David K. &middot; Luna&apos;s parent</p>
-            </div>
+              <p className="text-[11px] font-heading font-bold text-muted-gray">David K. · Luna&apos;s parent</p>
+            </motion.div>
           </div>
         </div>
 
         {/* Content side */}
-        <div className="flex flex-col justify-center p-8 lg:p-16">
-          <Badge color="green" className="mb-4 w-fit">Why Zoomies</Badge>
-          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-6 leading-tight">
+        <div className="flex flex-col justify-center p-8 lg:p-16 bg-cream">
+          <span className="inline-block text-[10px] font-heading font-bold uppercase tracking-[0.3em] text-amber-dark mb-4">
+            Why Zoomies
+          </span>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-2 leading-tight text-black">
             The supplement brand
-            <br />
-            <span className="italic text-muted-gray">your vet would actually recommend.</span>
+          </h2>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-10 leading-tight italic text-muted-gray">
+            your vet would actually recommend.
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <div className="space-y-0">
             {reasons.map((r, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ y: 15 }}
+                animate={{ y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="flex gap-4"
+                className="flex items-start gap-5 py-5 border-b border-black/10 last:border-b-0 group hover:pl-2 transition-all"
               >
-                <div className="w-12 h-12 bg-forest/10 flex items-center justify-center text-forest shrink-0">
+                <span className="font-heading font-bold text-3xl text-amber/40 shrink-0 leading-none mt-1">{r.num}</span>
+                <div className="w-10 h-10 bg-forest flex items-center justify-center text-white shrink-0 mt-0.5">
                   {r.icon}
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-sm mb-1">{r.title}</h3>
-                  <p className="text-muted-gray text-xs leading-relaxed">{r.desc}</p>
+                  <h3 className="font-heading font-bold text-lg mb-1 text-black">{r.title}</h3>
+                  <p className="text-muted-gray text-sm leading-relaxed">{r.desc}</p>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          <Link href="/products">
-            <Button variant="outline" size="md">
-              Shop Now <ArrowRight size={14} weight="bold" />
+          <Link href="/products" className="mt-8">
+            <Button size="lg">
+              Shop All Drops <ArrowRight size={16} weight="bold" />
             </Button>
           </Link>
         </div>
@@ -558,9 +559,9 @@ function HowItWorks() {
           {steps.map((step, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ y: 15 }}
+              animate={{ y: 0 }}
+
               transition={{ delay: i * 0.12 }}
               className="bg-white p-10 text-center"
             >
@@ -600,9 +601,9 @@ function Testimonials() {
           {reviews.map((r, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
+
               transition={{ delay: i * 0.1 }}
               className="bg-cream flex flex-col"
             >
@@ -648,8 +649,8 @@ function LifestyleGrid() {
         ].map((photo, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{}}
+            animate={{}}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
             className="aspect-square relative overflow-hidden group cursor-pointer"
@@ -700,18 +701,35 @@ function GuaranteeSection() {
 
 /* ── As Featured In ────────────────────────────────────── */
 function AsSeenIn() {
-  const publications = "PetMD  \u00b7  American Kennel Club  \u00b7  Whole Dog Journal  \u00b7  BarkPost  \u00b7  Dogster  \u00b7  The Dodo  \u00b7  Rover  \u00b7  PureWow  \u00b7  Forbes  \u00b7  Wired  \u00b7  ";
+  const pubs = [
+    { name: "PetMD", style: "font-serif font-bold italic" },
+    { name: "American Kennel Club", style: "font-heading font-extrabold uppercase tracking-[0.1em]" },
+    { name: "Whole Dog Journal", style: "font-serif font-bold" },
+    { name: "BarkPost", style: "font-logo font-extrabold" },
+    { name: "Dogster", style: "font-heading font-bold lowercase" },
+    { name: "The Dodo", style: "font-serif italic font-bold" },
+    { name: "Forbes", style: "font-serif font-bold italic tracking-wide" },
+    { name: "Modern Dog", style: "font-heading font-extrabold uppercase tracking-widest" },
+  ];
+
   return (
-    <section className="bg-cream py-8 border-y border-black/5">
-      <p className="text-center text-[10px] font-heading font-bold uppercase tracking-[0.25em] text-muted-gray mb-4">
+    <section className="bg-cream py-10 sm:py-12 border-y border-black/5">
+      <p className="text-center text-[10px] font-heading font-bold uppercase tracking-[0.3em] text-muted-gray mb-6">
         As Featured In
       </p>
       <div className="marquee-container">
         <div className="marquee-track-slow">
-          {[...Array(4)].map((_, i) => (
-            <span key={i} className="whitespace-nowrap text-xl sm:text-2xl font-heading font-bold tracking-wider text-black/10 px-2">
-              {publications}
-            </span>
+          {[...Array(3)].map((_, setIdx) => (
+            <div key={setIdx} className="flex items-center gap-8 sm:gap-14 px-4 sm:px-7">
+              {pubs.map((pub, i) => (
+                <span
+                  key={`${setIdx}-${i}`}
+                  className={`whitespace-nowrap text-lg sm:text-2xl text-black/60 ${pub.style}`}
+                >
+                  {pub.name}
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -796,6 +814,7 @@ export default function Home() {
       <BenefitMarquee />
       <ProductScroll />
       <PhotoStatsBanner />
+      <AsSeenIn />
       <BackedByScience />
       <ResultsTimeline />
       <WhyZoomies />
@@ -804,7 +823,6 @@ export default function Home() {
       <TrustBadges />
       <Testimonials />
       <LifestyleGrid />
-      <AsSeenIn />
       <GuaranteeSection />
       <HomeFAQ />
       <FinalCTA />

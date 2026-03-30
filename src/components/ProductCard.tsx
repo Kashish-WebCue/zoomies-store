@@ -10,19 +10,19 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      initial={{ y: 20 }}
+      animate={{ y: 0 }}
+
       transition={{ delay: index * 0.08 }}
     >
       <Link href={`/products/${product.slug}`} className="block group">
         <div className="bg-white border border-black/5 hover:border-black/20 transition-all duration-300">
-          {/* Product bottle image */}
-          <div className="bg-cream-dark aspect-square flex items-center justify-center relative overflow-hidden p-6">
+          {/* Product card image */}
+          <div className="aspect-[3/4] relative overflow-hidden">
             <img
-              src={product.bottleImage}
+              src={product.cardImage}
               alt={product.name}
-              className="max-h-full object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-xl"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
             />
             <span className="absolute top-3 left-3 bg-forest text-white text-[10px] font-heading font-bold uppercase tracking-widest px-2.5 py-1">
               {product.category === "cat" ? "Cat" : "Dog"}

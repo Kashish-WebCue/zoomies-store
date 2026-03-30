@@ -36,6 +36,7 @@ const config: Config = {
       fontFamily: {
         heading: ["var(--font-space-grotesk)", "sans-serif"],
         body: ["var(--font-inter)", "sans-serif"],
+        logo: ["var(--font-outfit)", "sans-serif"],
       },
       animation: {
         marquee: "marquee 30s linear infinite",

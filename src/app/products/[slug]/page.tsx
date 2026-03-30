@@ -160,16 +160,16 @@ function ProductGallerySection({ product }: { product: Product }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={{}}
+      animate={{}}
       className="relative bg-white flex flex-col"
     >
       {/* Main image — full size, edge to edge */}
       <div className="aspect-square bg-white overflow-hidden border border-black/5">
         <motion.img
           key={activeImage}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          initial={{}}
+          animate={{}}
           transition={{ duration: 0.3 }}
           src={gallery[activeImage]}
           alt={product.name}
@@ -253,9 +253,9 @@ function BeforeAfterTimeline({ product }: { product: Product }) {
           {product.timeline.map((t, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -15 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              initial={{ x: -15 }}
+              animate={{ x: 0 }}
+
               transition={{ delay: i * 0.12 }}
               className="flex gap-4 mb-[2px]"
             >
@@ -396,8 +396,8 @@ export default function ProductPage() {
 
             {/* Right — Product info */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
               transition={{ delay: 0.15 }}
               className="bg-cream p-6 sm:p-10 lg:p-14 flex flex-col justify-center"
             >
@@ -443,9 +443,9 @@ export default function ProductPage() {
             {product.stats.map((stat, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ y: 15 }}
+                animate={{ y: 0 }}
+  
                 transition={{ delay: i * 0.1 }}
               >
                 <div className="font-heading font-bold text-4xl sm:text-5xl tracking-tight text-forest">
@@ -481,9 +481,9 @@ export default function ProductPage() {
               {product.benefits.map((benefit, i) => (
                 <motion.div
                   key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  initial={{ y: 10 }}
+                  animate={{ y: 0 }}
+    
                   transition={{ delay: i * 0.1 }}
                   className="bg-white p-6 flex gap-4 items-start"
                 >
@@ -518,9 +518,9 @@ export default function ProductPage() {
             {product.ingredients.map((ing, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
+                initial={{}}
+                animate={{}}
+  
                 transition={{ delay: i * 0.06 }}
                 className="bg-cream p-5"
               >
@@ -583,9 +583,9 @@ export default function ProductPage() {
             {product.testimonials.map((t, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                initial={{ y: 15 }}
+                animate={{ y: 0 }}
+  
                 transition={{ delay: i * 0.1 }}
                 className="bg-cream p-6 flex flex-col"
               >
