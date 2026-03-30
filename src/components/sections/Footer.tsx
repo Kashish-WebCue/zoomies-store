@@ -53,7 +53,7 @@ export default function Footer() {
           <div>
             <h4 className="font-heading font-bold text-xs uppercase tracking-[0.15em] mb-4">Help</h4>
             <ul className="space-y-2 text-muted-gray text-xs">
-              <li>hello@getzoomies.com</li>
+              <li>hello@thezoomies.shop</li>
               <li>90-Day Guarantee</li>
               <li>Free Shipping $50+</li>
             </ul>

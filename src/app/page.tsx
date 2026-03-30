@@ -751,7 +751,7 @@ function HomeFAQ() {
               Common questions
             </h2>
             <p className="text-muted-gray text-sm mb-8">
-              Can&apos;t find what you&apos;re looking for? Email us at hello@getzoomies.com
+              Can&apos;t find what you&apos;re looking for? Email us at hello@thezoomies.shop
             </p>
             {/* Photo below FAQ header on desktop */}
             <div className="hidden lg:block h-64 overflow-hidden">

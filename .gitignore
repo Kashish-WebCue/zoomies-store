@@ -27,6 +27,10 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
+
+# claude settings with API keys
+.claude/settings.local.json
 
 # vercel
 .vercel
