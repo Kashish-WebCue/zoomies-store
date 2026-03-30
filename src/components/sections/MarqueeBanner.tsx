@@ -2,7 +2,7 @@
 
 export default function MarqueeBanner() {
   const text =
-    "FREE SHIPPING ON ORDERS OVER $50  ·  90-DAY MONEY BACK GUARANTEE  ·  VET APPROVED  ·  MADE IN USA  ·  ";
+    "FREE SHIPPING ON ORDERS OVER $50  ·  MONEY BACK GUARANTEE  ·  VET APPROVED  ·  MADE IN USA  ·  ";
 
   return (
     <div className="bg-forest-dark text-white py-2 marquee-container">

@@ -144,7 +144,7 @@ function BundleSelector({ product }: { product: Product }) {
         <div className="flex items-center justify-center gap-4 mt-3 text-[10px] text-muted-gray">
           <span>Free shipping $50+</span>
           <span>&middot;</span>
-          <span>90-day guarantee</span>
+          <span>Money-back guarantee</span>
           <span>&middot;</span>
           <span>Cancel anytime</span>
         </div>
@@ -283,7 +283,7 @@ function ProductGuarantee() {
             <ShieldCheck size={28} weight="bold" className="text-amber-dark" />
           </div>
           <div>
-            <h3 className="font-heading font-bold text-base mb-1">90-Day Money-Back Guarantee</h3>
+            <h3 className="font-heading font-bold text-base mb-1">Money-Back Guarantee</h3>
             <p className="text-muted-gray text-xs leading-relaxed">
               Don&apos;t see results? Get a full refund. No questions asked, no fine print. We believe in our
               product because the science backs it up.

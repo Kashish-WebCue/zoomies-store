@@ -121,7 +121,7 @@ export default function CartDrawer() {
                   </Button>
                 </Link>
                 <p className="text-center text-[10px] text-muted-gray mt-3">
-                  Free shipping over $50 · 90-day guarantee
+                  Free shipping over $50 · Money-back guarantee
                 </p>
               </div>
             )}

@@ -60,7 +60,7 @@ function HeroSection() {
             {/* Mini trust strip */}
             <div className="flex flex-wrap gap-6 text-[10px] font-heading font-bold uppercase tracking-[0.15em] text-muted-gray">
               <span className="flex items-center gap-1.5"><Check size={12} weight="bold" className="text-forest" /> Vet Formulated</span>
-              <span className="flex items-center gap-1.5"><Check size={12} weight="bold" className="text-forest" /> 90-Day Guarantee</span>
+              <span className="flex items-center gap-1.5"><Check size={12} weight="bold" className="text-forest" /> Money-Back Guarantee</span>
               <span className="flex items-center gap-1.5"><Check size={12} weight="bold" className="text-forest" /> Free Shipping $50+</span>
             </div>
           </motion.div>
@@ -208,7 +208,7 @@ function PhotoStatsBanner() {
                 { big: "10,000+", label: "Happy Pets" },
                 { big: "93%", label: "See Results" },
                 { big: "4.9\u2605", label: "Avg Rating" },
-                { big: "90 Days", label: "Money Back" },
+                { big: "100%", label: "Money Back" },
               ].map((item, i) => (
                 <motion.div
                   key={i}
@@ -360,7 +360,7 @@ function TrustBadges() {
     { icon: <Certificate size={32} weight="bold" />, title: "GMP Certified", desc: "Manufactured in FDA-registered facilities" },
     { icon: <TestTube size={32} weight="bold" />, title: "Third-Party Tested", desc: "Every batch tested for purity and potency" },
     { icon: <Leaf size={32} weight="bold" />, title: "Clean Ingredients", desc: "No fillers, artificial flavors, or preservatives" },
-    { icon: <ShieldCheck size={32} weight="bold" />, title: "90-Day Guarantee", desc: "Full refund if you don't see results" },
+    { icon: <ShieldCheck size={32} weight="bold" />, title: "Money-Back Guarantee", desc: "Full refund if you don't see results" },
     { icon: <Dog size={32} weight="bold" />, title: "10,000+ Happy Pets", desc: "Trusted by pet parents nationwide" },
   ];
 
@@ -681,11 +681,11 @@ function GuaranteeSection() {
             <ShieldCheck size={36} weight="bold" className="text-amber-dark" />
           </div>
           <h2 className="font-heading font-bold text-3xl sm:text-4xl tracking-tight mb-4">
-            90-Day Money-Back Guarantee
+            Money-Back Guarantee
           </h2>
           <p className="text-muted-gray text-sm leading-relaxed max-w-lg mx-auto mb-6">
             If you don&apos;t see a noticeable difference in your pet&apos;s energy, mobility, or coat
-            within 90 days, we&apos;ll refund every penny. No questions asked. No fine print.
+            we&apos;ll refund every penny. No questions asked. No fine print.
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-xs font-heading font-bold uppercase tracking-widest text-muted-gray">
             <span className="flex items-center gap-1.5"><Check size={14} weight="bold" className="text-forest" /> Full Refund</span>
@@ -772,7 +772,7 @@ function FinalCTA() {
             <span className="italic text-white/50">to feel this good.</span>
           </h2>
           <p className="text-white/50 text-sm mb-8 max-w-md mx-auto">
-            Free shipping over $50. 90-day money-back guarantee.
+            Free shipping over $50. Money-back guarantee.
             Cancel subscription anytime.
           </p>
           <Link href="/products">

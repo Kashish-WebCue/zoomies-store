@@ -131,7 +131,7 @@ export const products: Product[] = [
       { question: "Is NMN safe for dogs?", answer: "Absolutely. NMN is naturally occurring in every living cell. Our formula is vet-approved, third-party tested, and manufactured in a GMP-certified facility." },
       { question: "What makes this better than glucosamine?", answer: "Glucosamine lubricates joints. NMN works at the cellular level, boosting NAD+ to actually repair aging cells. We combine both approaches." },
       { question: "Can I cancel my subscription anytime?", answer: "Yes, 100%. No contracts, no fees. Pause, skip, or cancel anytime." },
-      { question: "Is there a money-back guarantee?", answer: "Yes! Full 90-day money-back guarantee. If you don't see results, we'll refund every penny." },
+      { question: "Is there a money-back guarantee?", answer: "Yes! Full money-back guarantee. If you don't see results, we'll refund every penny." },
     ],
     testimonials: [
       { name: "Sarah M.", dogName: "Max", breed: "Golden Retriever", age: "11 years old", quote: "Max could barely climb the stairs. After 3 weeks on Zoomies, he's back to chasing squirrels. I literally cried watching him run again.", rating: 5 },
@@ -537,7 +537,7 @@ export const generalFaqs: FAQ[] = [
   { question: "Are Zoomies drops safe?", answer: "All our formulas are vet-approved, third-party tested, and manufactured in GMP-certified facilities. We use only natural, research-backed ingredients." },
   { question: "How do drops work vs pills?", answer: "Drops absorb faster than pills (no hard shell to break down), are easier to give (just mix in food), and allow precise dosing by weight. No wrestling matches required." },
   { question: "Can I cancel my subscription anytime?", answer: "Yes, 100%. No contracts, no fees. Pause, skip, or cancel anytime from your account or by emailing us." },
-  { question: "What's your return policy?", answer: "90-day money-back guarantee on all products. If your pet doesn't love it, we'll refund every penny. No questions asked." },
+  { question: "What's your return policy?", answer: "Money-back guarantee on all products. If your pet doesn't love it, we'll refund every penny. No questions asked." },
   { question: "Do you ship internationally?", answer: "Currently we ship within the US and Canada. International shipping is coming soon!" },
   { question: "Can I give my pet multiple Zoomies products?", answer: "Yes! Our products are designed to work together safely. Many pet parents combine Longevity + Joint or Longevity + Calming drops." },
 ];
